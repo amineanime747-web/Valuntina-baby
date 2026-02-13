@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valuntina Babe</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background: #fff0f5;
+      overflow: hidden;
+    }
+    h1 {
+      color: #e63946;
+      font-size: 2.5em;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 20px;
+      font-size: 1.2em;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+    }
+    #yes, #yes2 {
+      background-color: #ff69b4;
+      color: white;
+      position: absolute;
+    }
+    #no, #no2 {
+      background-color: #ccc;
+      color: black;
+    }
+    /* Letter popup */
+    #letter {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      border: 3px solid #e63946;
+      padding: 30px;
+      font-size: 1.5em;
+      border-radius: 15px;
+      z-index: 1000;
+      box-shadow: 0 0 20px rgba(230,57,70,0.7);
+    }
+    /* Hearts animation */
+    .heart {
+      position: fixed;
+      color: #ff69b4;
+      font-size: 2em;
+      animation: floatUp 4s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-600px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- First Question -->
+  <h1 id="question1">Would u be my valuntina babe</h1>
+  <button id="yes">Yes</button>
+  <button id="no">No</button>
+
+  <!-- Second Question (hidden at first) -->
+  <h1 id="question2" style="display:none;">Will you be my wife?</h1>
+  <button id="yes2" style="display:none;">Yes</button>
+  <button id="no2" style="display:none;">No</button>
+
+  <!-- Love Letter -->
+  <div id="letter">
+    💌 Love u so much 💌 <br>
+    Happy Valentine’s Day my everything <br>
+    Love u so much 💖
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+    const yesBtn2 = document.getElementById("yes2");
+    const noBtn2 = document.getElementById("no2");
+    const letter = document.getElementById("letter");
+
+    let dodgeCount = 0;
+    let dodgeCount2 = 0;
+
+    // First question logic
+    yesBtn.addEventListener("click", () => {
+      document.getElementById("question1").style.display = "none";
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+      document.getElementById("question2").style.display = "block";
+      yesBtn2.style.display = "inline-block";
+      noBtn2.style.display = "inline-block";
+    });
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    // Second question logic
+    yesBtn2.addEventListener("mouseover", () => {
+      if (dodgeCount2 < 5) {
+        const x = Math.random() * (window.innerWidth - yesBtn2.offsetWidth);
+        const y = Math.random() * (window.innerHeight - yesBtn2.offsetHeight);
+        yesBtn2.style.left = x + "px";
+        yesBtn2.style.top = y + "px";
+        dodgeCount2++;
+      }
+    });
+
+    yesBtn2.addEventListener("click", () => {
+      letter.style.display = "block";
+      // Generate hearts
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = window.innerHeight + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }
+    });
+  </script>
+</body>
+</html>
